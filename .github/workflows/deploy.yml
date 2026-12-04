@@ -9,24 +9,19 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # ১. রিপোজিটরি থেকে কোড আনা
       - name: Get pull code
         uses: actions/checkout@v4
 
-      # ২. pnpm ইনস্টল করা
+      # এখান থেকে 'with' এবং 'version: 9' মুছে দেওয়া হয়েছে
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 9
 
-      # ৩. Node.js সেটআপ করা (সাথে pnpm ক্যাশ অটো চালু হবে!)
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "20"
           cache: "pnpm"
 
-      # ৪. প্যাকেজ ইনস্টল ও কোড বিল্ড করা
       - name: Install and Build the code
         run: |
           pnpm install --frozen-lockfile
