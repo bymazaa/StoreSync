@@ -12,7 +12,7 @@ jobs:
             MONGODB_URI: ${{ secrets.MONGODB_URI }}
             JWT_ACCESS_SECRET: ${{ secrets.JWT_ACCESS_SECRET }}
             JWT_REFRESH_SECRET: ${{ secrets.JWT_REFRESH_SECRET }}
-            NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
+            NEXT_PUBLIC_APP_URL: ${{ secrets.NEXT_PUBLIC_APP_URL }}
             NODE_ENV: ${{ secrets.NODE_ENV }}
         steps:
             - name: Get pull code
@@ -31,10 +31,3 @@ jobs:
               run: |
                   pnpm install --frozen-lockfile
                   pnpm run build
-            - name: Print Environment Variables
-              run: |
-
-                   echo "Direct from vars: ${{ vars.JWT_ACCESS_SECRET2 }}"
-                   echo "API URL is: $NEXT_PUBLIC_API_URL"
-                   echo "Database URL is: $MONGODB_URI"
-                   echo "Auth Secret is: $JWT_ACCESS_SECRET"
