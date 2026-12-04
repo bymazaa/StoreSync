@@ -7,19 +7,24 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-
+    environment: db
+    env:
+      MONGODB_URI: ${{ secrets.MONGODB_URI }}
+      JWT_ACCESS_SECRET: ${{ secrets.JWT_ACCESS_SECRET }}
+      JWT_REFRESH_SECRET: ${{ secrets.JWT_REFRESH_SECRET }}
+      NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
+      NODE_ENV: ${{ secrets.NODE_ENV }}
     steps:
       - name: Get pull code
         uses: actions/checkout@v4
 
-      # এখান থেকে 'with' এবং 'version: 9' মুছে দেওয়া হয়েছে
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
           cache: "pnpm"
 
       - name: Install and Build the code
