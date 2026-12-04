@@ -47,7 +47,7 @@ export async function POST(request: Request) {
     }
 
     await connectDB();
-    const user = await User.findOne({ email: parsed.data.email }).lean() as IUser | null;
+    const user = (await User.findOne({ email: parsed.data.email }).lean()) as IUser | null;
     if (!user || !user.isActive || !(await compare(parsed.data.password, user.passwordHash))) {
         const failureRetryAfter = await recordLoginFailure(parsed.data.email, ipAddress);
         if (failureRetryAfter > 0) {
@@ -70,25 +70,25 @@ export async function POST(request: Request) {
     const loginTime = new Date();
 
     const historyRecord = {
-      _id: randomUUID(),
-      timestamp: loginTime,
-      ip: clientIp,
-      device,
-      location,
-      userAgent,
+        _id: randomUUID(),
+        timestamp: loginTime,
+        ip: clientIp,
+        device,
+        location,
+        userAgent,
     };
 
     await User.updateOne(
-      { _id: user._id },
-      {
-        $set: { lastLoginAt: loginTime },
-        $push: {
-          loginHistory: {
-            $each: [historyRecord],
-            $slice: -5,
-          },
+        { _id: user._id },
+        {
+            $set: { lastLoginAt: loginTime },
+            $push: {
+                loginHistory: {
+                    $each: [historyRecord],
+                    $slice: -5,
+                },
+            },
         },
-      }
     );
 
     const refreshToken = createRefreshToken();
@@ -102,10 +102,10 @@ export async function POST(request: Request) {
         ipAddress: clientIp === 'unknown' ? null : clientIp,
     });
 
-    const accessToken = await createAccessToken({ 
-      id: user._id, 
-      role: user.role, 
-      sessionVersion: user.sessionVersion 
+    const accessToken = await createAccessToken({
+        id: user._id,
+        role: user.role,
+        sessionVersion: user.sessionVersion,
     });
     const response = NextResponse.json({
         user: { id: user._id, fullName: user.fullName, email: user.email, role: user.role },

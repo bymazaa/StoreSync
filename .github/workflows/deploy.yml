@@ -1,0 +1,33 @@
+name: "Stock Pilot"
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # ১. রিপোজিটরি থেকে কোড আনা
+      - name: Get pull code
+        uses: actions/checkout@v4
+
+      # ২. pnpm ইনস্টল করা
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      # ৩. Node.js সেটআপ করা (সাথে pnpm ক্যাশ অটো চালু হবে!)
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "pnpm"
+
+      # ৪. প্যাকেজ ইনস্টল ও কোড বিল্ড করা
+      - name: Install and Build the code
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build
