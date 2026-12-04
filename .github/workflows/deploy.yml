@@ -1,39 +1,40 @@
-name: "Stock Pilot"
+name: 'Stock Pilot'
 
 on:
-  push:
-    branches: ["main"]
+    push:
+        branches: ['main']
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    environment: db
-    env:
-      MONGODB_URI: ${{ secrets.MONGODB_URI }}
-      JWT_ACCESS_SECRET: ${{ secrets.JWT_ACCESS_SECRET }}
-      JWT_REFRESH_SECRET: ${{ secrets.JWT_REFRESH_SECRET }}
-      NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
-      NODE_ENV: ${{ secrets.NODE_ENV }}
-    steps:
-      - name: Get pull code
-        uses: actions/checkout@v4
+    test:
+        runs-on: ubuntu-latest
+        environment: db
+        env:
+            MONGODB_URI: ${{ secrets.MONGODB_URI }}
+            JWT_ACCESS_SECRET: ${{ secrets.JWT_ACCESS_SECRET }}
+            JWT_REFRESH_SECRET: ${{ secrets.JWT_REFRESH_SECRET }}
+            NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
+            NODE_ENV: ${{ secrets.NODE_ENV }}
+        steps:
+            - name: Get pull code
+              uses: actions/checkout@v4
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+            - name: Setup pnpm
+              uses: pnpm/action-setup@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "24"
-          cache: "pnpm"
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: '24'
+                  cache: 'pnpm'
 
-      - name: Install and Build the code
-        run: |
-          pnpm install --frozen-lockfile
-          pnpm run build
-      - name: Print Environment Variables
-        run: |
-          echo "API URL is: $NEXT_PUBLIC_API_URL"
-          echo "Database URL is: $MONGODB_URI"
-          echo "Auth Secret is: $JWT_ACCESS_SECRET"
-          echo "Auth variable  is: $JWT_ACCESS_SECRET2"
+            - name: Install and Build the code
+              run: |
+                  pnpm install --frozen-lockfile
+                  pnpm run build
+            - name: Print Environment Variables
+              run: |
+
+                   echo "Direct from vars: ${{ vars.JWT_ACCESS_SECRET2 }}"
+                   echo "API URL is: $NEXT_PUBLIC_API_URL"
+                   echo "Database URL is: $MONGODB_URI"
+                   echo "Auth Secret is: $JWT_ACCESS_SECRET"
