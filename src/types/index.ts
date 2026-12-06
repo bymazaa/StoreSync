@@ -7,6 +7,7 @@ export enum UserRole {
   STOCK_CLERK = 'STOCK_CLERK',
 }
 
+
 export enum Permission {
   MANAGE_PRODUCTS = 'MANAGE_PRODUCTS',
   CREATE_PURCHASES = 'CREATE_PURCHASES',
