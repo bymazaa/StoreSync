@@ -1,41 +1,42 @@
-name: 'Stock Pilot'
+name: Stock Pilot Test and Build
 
 on:
-    push:
-        branches: ['main']
+  push:
+    branches: ['main']
 
 jobs:
-    test:
-        runs-on: ${{matrix.os}}
-        environment: db
-        strategy:
-            fail-fast: false
-            matrix:
-                os:
-                    - ubuntu-latest
-                    - windows-lates
-                node-version: ['20', '22']
+  build-for-production:
+    runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: ./app
+
+    steps:
+      - name: Fetch current code
+        uses: actions/checkout@v4
+        with:
+          path: app
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+          cache-dependency-path: ./app/pnpm-lock.yaml
+
+      - name: Install and Build
         env:
-            MONGODB_URI: ${{ secrets.MONGODB_URI }}
-            JWT_ACCESS_SECRET: ${{ secrets.JWT_ACCESS_SECRET }}
-            JWT_REFRESH_SECRET: ${{ secrets.JWT_REFRESH_SECRET }}
-            NEXT_PUBLIC_APP_URL: ${{ secrets.NEXT_PUBLIC_APP_URL }}
-            NODE_ENV: ${{ secrets.NODE_ENV }}
-        steps:
-            - name: Get pull code
-              uses: actions/checkout@v4
-
-            - name: Setup pnpm
-              uses: pnpm/action-setup@v4
-
-            - name: Setup Node ${{ matrix.node-version }} on ${{ matrix.os }}
-              uses: actions/setup-node@v4
-              with:
-                  node-version: ${{matrix.node-version}}
-                  cache: 'pnpm'
-
-            - name: Install and Build the code
-              run: |
-                  pnpm install --frozen-lockfile
-                  pnpm run build
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+          JWT_ACCESS_SECRET: ${{ secrets.JWT_ACCESS_SECRET }}
+          JWT_REFRESH_SECRET: ${{ secrets.JWT_REFRESH_SECRET }}
+          NEXT_PUBLIC_APP_URL: ${{ secrets.NEXT_PUBLIC_APP_URL }}
+          NODE_ENV: production
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
